@@ -1,4 +1,4 @@
-// Floppa Account 1.2: login sync between all official Floppa websites (source: the floppa-account repo,
+// Floppa Account 1.3: login sync between all official Floppa websites (source: the floppa-account repo,
 // web/floppa-sso.js; never edit a site's copy). Rules: RULES.md. Load it first in the <head> of every page:
 //
 //   <script src="/assets/floppa-sso.js"></script>        (the same line on every site; it knows the site by its address)
@@ -22,7 +22,8 @@
 (function () {
   "use strict";
   var HUB = "https://floppamining.com";
-  var SITES = { mystery: "https://floppamystery.pages.dev", felony: "https://felony.floppaland.com", chat: "https://chat.floppaland.com" };   // a new site: here + RULES.md
+  var SITES = { mystery: "https://floppamystery.pages.dev", felony: "https://felony.floppaland.com", chat: "https://chat.floppaland.com",
+    bedwars: "https://floppabedwars.pages.dev", aim: "https://floppaaim.pages.dev" };   // a new site: here + RULES.md
   var KEY = "fm_login", SYNC = "fm_sync", DAY = 24 * 3600 * 1000;
   var isHub = location.origin === HUB, isSso = isHub && location.pathname === "/sso/", site = "";
   for (var s0 in SITES) if (SITES[s0] === location.origin) site = s0;
