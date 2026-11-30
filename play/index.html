@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/assets/floppa-sso.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Floppa Aim in your browser</title>
+<meta name="description" content="Play Floppa Aim, the free aim trainer, in your browser. Same Floppa account as every Floppa game.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://floppaaim.pages.dev/play/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Floppa Aim">
+<meta property="og:title" content="Play Floppa Aim in your browser">
+<meta property="og:description" content="Play Floppa Aim, the free aim trainer, in your browser. Same Floppa account as every Floppa game.">
+<meta property="og:url" content="https://floppaaim.pages.dev/play/">
+<meta property="og:image" content="https://floppaaim.pages.dev/assets/shots/hero.jpg">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+</head>
+<body>
+<nav class="bar"><div class="wrap"><a class="logo" href="/">Floppa Aim</a><a class="l" href="/#modes">Modes</a><a class="l" href="/updates/">Updates</a><span class="sp"></span><a class="btn main small" href="/play/">Play now</a></div></nav>
+<script>try{if(new URLSearchParams(location.search).get("info")!=="1")document.documentElement.classList.add("autoplay")}catch(e){}</script>
+<style>html.autoplay nav.bar,html.autoplay section.top,html.autoplay main,html.autoplay footer{display:none!important}html.autoplay #stage{display:block!important}html.autoplay body{background:#000}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:600}.msg.bad{color:#ff8a65}.msg.good{color:#5fd97a}.bigplay{font-size:26px;padding:18px 44px;margin:8px 0 0}
+.plogin{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;max-width:820px}.plogin[hidden]{display:none}.plogin input{flex:1 1 180px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#111;color:#fff;font:inherit}.plogin .note{flex-basis:100%;margin:0}
+#stage{position:fixed;inset:0;z-index:9999;background:#000}#stage canvas{display:block;width:100vw;height:100vh;outline:none}
+#p-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;color:rgba(255,255,255,.55);font-family:"Sniglet",system-ui,sans-serif;font-size:16px}
+#p-load b{font-family:"Sniglet",system-ui,sans-serif;font-weight:400;font-size:clamp(48px,7.5vw,140px);line-height:1.15;color:#ffd35e}
+.pbar{width:clamp(220px,22vw,420px);height:8px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}#p-bar{height:100%;width:0;background:#ffd35e;border-radius:9px;transition:width .2s}
+#p-ver{position:absolute;right:34px;bottom:30px;font-size:20px;color:#ffdb7a}#p-tip{color:#7fd0ff}#p-load[hidden]{display:none}</style>
+<section class="top"><div class="wrap"><p class="kicker">Play in your browser</p><h1>Play Floppa Aim in your browser</h1>
+<p class="lead">The free aim trainer, with your Floppa account and cloud save.</p>
+<button class="btn main bigplay" type="button" id="p-go">PLAY</button>
+<p class="msg" id="p-msg" role="status"></p><p class="note" id="p-login"></p>
+<form class="plogin" id="p-lf" autocomplete="on" hidden>
+<input id="p-ln" name="username" autocomplete="username" maxlength="16" placeholder="Name" aria-label="Name">
+<input id="p-lp" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="Password" aria-label="Password">
+<button class="btn" type="submit">Log in</button><span class="note">Your Floppa account (the same as in every Floppa game). Then press PLAY.</span></form>
+</div></section>
+<div id="stage" hidden><canvas id="canvas" tabindex="0"></canvas><div id="p-load"><b>FLOPPA AIM</b><div class="pbar"><div id="p-bar"></div></div><span id="p-load-text">Loading...</span><span id="p-tip">Your scores save to your Floppa account</span><span id="p-ver"></span></div></div>
+<script src="/assets/floppa-login.js?v=1" defer></script>
+<script src="/assets/play.js?v=2" defer></script>
+<footer><div class="wrap"><div class="links"><a href="/">Home</a><a href="/play/">Play in browser</a><a href="/updates/">Updates</a><a href="https://floppamining.com/account/">Your Floppa account</a><a href="https://floppaland.com/privacy/">Privacy</a><a href="https://floppaland.com/contact/">Contact</a><a href="https://mein.online-impressum.de/kianfloppa/">Impressum</a></div>
+<p>Floppa Aim by KianFloppa. More Floppa games: <a href="https://floppabedwars.pages.dev">Floppa Bedwars</a> · <a href="https://floppamining.com">Floppa Mining</a> · <a href="https://floppamystery.pages.dev">Floppa Mystery</a> · <a href="https://felony.floppaland.com">Floppa Felony</a> · <a href="https://floppaland.com">Floppaland</a></p></div></footer>
+</body>
+</html>

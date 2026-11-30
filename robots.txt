@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://floppaaim.pages.dev/sitemap.xml
