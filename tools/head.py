@@ -19,7 +19,7 @@ def head(title, desc, path, img="/assets/shots/hero.jpg"):
 <meta property="og:image" content="https://floppaaim.pages.dev{img}">
 <meta name="theme-color" content="#06080c">
 <meta name="msvalidate.01" content="9A0A752A0233CA00ADC194C65C154B3F">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <nav class="bar"><div class="wrap"><a class="logo" href="/">Floppa Aim</a><a class="l" href="/#modes">Modes</a><a class="l" href="/updates/">Updates</a><span class="sp"></span><a class="btn main small" href="/play/">Play now</a></div></nav>

@@ -57,3 +57,5 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
 .toptable th{color:var(--muted);font-weight:600}
 .toptable tbody tr:nth-child(-n+3) td{color:var(--gold)}
 .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.acc .hint{flex-basis:100%;margin:0}.acc [hidden]{display:none}
+button.btn{background:transparent;font:inherit;font-weight:700;cursor:pointer}
+button.btn.small{font-size:14px}

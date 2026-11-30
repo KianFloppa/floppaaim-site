@@ -11,7 +11,7 @@ D = "Floppa Aim: a free aim trainer in your browser. 12 modes like Gridshot, Fli
 cards = "".join(f'<div class="card"><h3>{n}</h3><p>{t}</p></div>' for n, t in MODES)
 idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=1"></script>', 1) + f'''
 <header class="hero">
-<figure class="herobg"><img src="/assets/shots/hero.jpg" alt="The Floppa Aim main menu with twelve training modes"></figure>
+<figure class="herobg"><img src="/assets/shots/hero.jpg" alt="Three Gridshot targets on the training wall"></figure>
 <div class="wrap">
 <span class="pill"><i></i>NEW · FREE</span>
 <h1>Floppa<span>Aim</span></h1>
