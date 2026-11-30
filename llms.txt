@@ -2,4 +2,5 @@
 > A free aim trainer by KianFloppa (Godot) that runs in the browser: 12 modes (Gridshot, Flick, Spidershot, Microshot, Reflex, Sixshot, Shrinking, Moving Targets, Tracking, Strafe Tracking, Air Tracking, Custom), 30 / 60 / 120 second rounds with score, accuracy, hits per second and time to hit, and a sensitivity converter from CS2, VALORANT and THE FINALS. No account needed; an optional Floppa account saves scores and settings.
 
 - [Play in your browser](https://floppaaim.pages.dev/play/)
+- [Download for Windows and Linux](https://floppaaim.pages.dev/download/)
 - [Updates](https://floppaaim.pages.dev/updates/)

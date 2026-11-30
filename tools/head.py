@@ -22,9 +22,9 @@ def head(title, desc, path, img="/assets/shots/hero.jpg"):
 <link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
-<nav class="bar"><div class="wrap"><a class="logo" href="/">Floppa Aim</a><a class="l" href="/#modes">Modes</a><a class="l" href="/updates/">Updates</a><span class="sp"></span><a class="btn main small" href="/play/">Play now</a></div></nav>
+<nav class="bar"><div class="wrap"><a class="logo" href="/">Floppa Aim</a><a class="l" href="/#modes">Modes</a><a class="l" href="/download/">Download</a><a class="l" href="/updates/">Updates</a><span class="sp"></span><a class="btn main small" href="/play/">Play now</a></div></nav>
 '''
-FOOT = '''<footer><div class="wrap"><div class="links"><a href="/">Home</a><a href="/play/">Play in browser</a><a href="/updates/">Updates</a><a href="https://floppamining.com/account/">Your Floppa account</a><a href="https://floppaland.com/privacy/">Privacy</a><a href="https://floppaland.com/contact/">Contact</a><a href="https://mein.online-impressum.de/kianfloppa/">Impressum</a></div>
+FOOT = '''<footer><div class="wrap"><div class="links"><a href="/">Home</a><a href="/download/">Download</a><a href="/play/">Play in browser</a><a href="/updates/">Updates</a><a href="https://floppamining.com/account/">Your Floppa account</a><a href="https://floppaland.com/privacy/">Privacy</a><a href="https://floppaland.com/contact/">Contact</a><a href="https://mein.online-impressum.de/kianfloppa/">Impressum</a></div>
 <p>Floppa Aim by KianFloppa. More Floppa games: <a href="https://floppabedwars.pages.dev">Floppa Bedwars</a> · <a href="https://floppamining.com">Floppa Mining</a> · <a href="https://floppamystery.pages.dev">Floppa Mystery</a> · <a href="https://felony.floppaland.com">Floppa Felony</a> · <a href="https://floppaland.com">Floppaland</a></p></div></footer>
 </body>
 </html>

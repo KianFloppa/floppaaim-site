@@ -16,7 +16,7 @@ idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<
 <span class="pill"><i></i>NEW · FREE</span>
 <h1>Floppa<span>Aim</span></h1>
 <p class="lead">A free aim trainer that starts in a second. Twelve modes for flicks, tracking and reactions, your best scores and history saved on your Floppa account.</p>
-<div class="btns"><a class="btn main" href="/play/">Play in browser</a><a class="btn" href="/#modes">See the modes</a></div>
+<div class="btns"><a class="btn main" href="/play/">Play in browser</a><a class="btn" href="/download/">Download for Windows and Linux</a></div>
 <div class="acc" id="acc"><p class="hint" id="acc-text"></p><button class="btn small" type="button" id="acc-in">Log in (optional)</button><button class="btn small" type="button" id="acc-out" hidden>Log out</button></div>
 </div></header>
 <main>
@@ -58,5 +58,75 @@ up = head("Floppa Aim updates", "What's new in Floppa Aim, the free browser aim 
 </div></section></main>
 ''' + FOOT
 open("updates/index.html", "w").write(up)
+# Download page (Kian 2026-11-30: same layout as floppamining.com/download, own text). Launcher numbers: floppamining.com
+# tools/launcher.json; update LAUNCHER after every launcher release.
+LAUNCHER = {"v": "3.6.4", "win": "https://raw.githubusercontent.com/KianFloppa/floppamining-launcher/main/builds/FloppaLauncher-3.6.4.zip",
+            "win_size": 3129643, "lin": "https://raw.githubusercontent.com/KianFloppa/floppamining-launcher/main/builds/FloppaLauncher-3.6.4-linux.zip",
+            "lin_size": 4252361, "game_size": 38834334}
+DLCSS = """<style>.dlhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(18px,4vh,48px);padding-bottom:clamp(14px,3vh,30px)}
+.dlhero h1{font-size:clamp(34px,4.4vw,64px);line-height:1.02;margin:6px 0 12px}
+.dlhero .lead{font-size:clamp(16px,1.25vw,19px);color:var(--muted);margin:0 0 20px;max-width:560px;text-shadow:none}
+.dlbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dlbtns .btn{border-radius:999px;padding:11px 18px}.dlbtns .btn.main{font-size:20px;padding:15px 28px;box-shadow:0 8px 30px rgba(255,214,92,.25)}
+.btn img.pi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:4px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:22px 0 14px;max-width:600px}
+.facts li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#0a0a0a}
+.facts b{display:block;font-size:clamp(20px,1.9vw,26px);color:var(--gold);line-height:1.1;font-family:inherit}
+.facts b.rust{display:flex;align-items:center;gap:7px}.facts b.rust img{width:1.05em;height:1.05em;filter:invert(1)}
+.facts span{color:var(--muted);font-size:13px}
+.warn{font-size:14px;color:var(--muted);margin:0}.warn a,.dlhero .lead a{color:var(--gold)}
+.lshot{margin:0}.lshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,214,92,.08)}
+.lshot figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 54px;position:relative;background:#070707;font-size:15px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1006;font-weight:800;display:grid;place-items:center;font-size:14px}
+details.blocked{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#070707;font-size:15px;line-height:1.5}
+details.blocked summary{cursor:pointer;font-weight:700}details.blocked a{color:var(--gold)}
+.dlmore{color:var(--muted);font-size:14px;margin:14px 0 28px}.dlmore a{color:var(--gold)}
+code{background:#141414;padding:1px 5px;border-radius:6px;font-size:12px}
+@media (max-width:900px){.dlhero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+"""
+Lc = LAUNCHER
+dlp = head("Download Floppa Aim for Windows and Linux", "Download Floppa Aim, the free aim trainer, for Windows or Linux. The small Floppa Launcher installs it, keeps it updated and shows what's new.", "/download/") + DLCSS + f"""<section class="top"><div class="wrap dlhero">
+<div>
+<p class="kicker">Download · free</p>
+<h1>Get Floppa Aim</h1>
+<p class="lead">One tiny launcher installs Floppa Aim, keeps it updated and shows what's new. It runs smoother than the browser version, and it has every free Floppa game with one Floppa account.</p>
+<div class="dlbtns">
+<a class="btn main" href="{Lc['win']}" download>Download for Windows</a>
+<a class="btn" href="{Lc['lin']}" download><img class="pi" src="/assets/icon-linux.svg" width="20" height="20" alt=""> Linux</a>
+<a class="btn" href="/play/">Play in browser</a>
+</div>
+<ul class="facts">
+<li><b>{Lc['win_size'] / 1048576:.1f} MB</b><span>download</span></li>
+<li><b class="rust"><img src="/assets/rust-logo.svg" width="26" height="26" alt="Rust logo">Rust</b><span>starts instantly</span></li>
+<li><b>{Lc['game_size'] / 1048576:.0f} MB</b><span>the game itself</span></li>
+</ul>
+<p class="warn">Not signed yet, so your browser or Windows may warn or block it: <a href="#browser">browser blocked it</a> · <a href="#blocked">Windows blocked it</a>, or <a href="/play/">play in your browser</a> instead.</p>
+</div>
+<figure class="lshot"><img src="/assets/shots/launcher.png" width="1100" height="640" alt="The Floppa Launcher with Floppa Aim, its newest updates and the PLAY button" fetchpriority="high"><figcaption>Floppa Launcher {Lc['v']} · Windows and Linux</figcaption></figure>
+</div></section>
+<main><div class="wrap">
+<ol class="steps">
+<li><b>Unzip</b> the download (right-click, Extract All) and open <b>FloppaLauncher.exe</b>. No installer.</li>
+<li><b>Pick Floppa Aim</b> with the arrow next to the game name at the top left and press <b>INSTALL</b>. The launcher checks the download and keeps it updated.</li>
+<li>Press <b>PLAY</b>. Logging in is optional: it only saves your scores and settings to your Floppa account.</li>
+</ol>
+<details class="blocked" id="browser"><summary>Your browser blocked the download?</summary>
+<p>New files that few people have downloaded yet get a warning. Only keep the file if you downloaded it from floppaaim.pages.dev or floppamining.com.</p>
+<p><b>Chrome</b>: press <b>Ctrl+J</b> to open your downloads, open the menu next to the Floppa Launcher and choose <b>Keep</b> (it may say <b>Download suspicious file</b>).</p>
+<p><b>Edge</b>: open the downloads (<b>Ctrl+J</b>), open the menu next to the file, then <b>Keep</b>, <b>Show more</b>, <b>Keep anyway</b>.</p>
+<p><b>Firefox</b>: open the downloads at the top right, <b>right-click</b> the file and choose <b>Allow Download</b>.</p>
+</details>
+<details class="blocked" id="blocked"><summary>Windows blocked it?</summary>
+<p><b>"Windows protected your PC":</b> click <b>More info</b>, then <b>Run anyway</b>. It shows because the launcher is new and not signed yet.</p>
+<p><b>Smart App Control</b> doesn't let you start it at all yet: please <a href="/play/">play in your browser</a> instead. Don't turn Smart App Control off for this, Windows can't turn it back on.</p>
+<p><b>Linux:</b> if it doesn't start, allow running it (right-click, Properties) or run <code>chmod +x FloppaLauncher.x86_64</code>.</p>
+</details>
+<p class="dlmore">Games go to <code>%APPDATA%\\FloppaMining</code> (Linux: <code>~/.local/share/FloppaMining</code>); remove them in the launcher's settings (the gear). Your scores are on your account if you log in. Every change is on the <a href="/updates/">updates page</a>.</p>
+</div></main>
+""" + FOOT
+os.makedirs("download", exist_ok=True)
+open("download/index.html", "w").write(dlp)
 open("404.html", "w").write(head("Not found – Floppa Aim", "This page doesn't exist.", "/404") + '<section class="top"><div class="wrap"><h1>Missed</h1><p class="lead">This page doesn\'t exist. <a href="/" style="color:var(--gold)">Back to the start</a>.</p></div></section>' + FOOT)
-open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://floppaaim.pages.dev{p}</loc><lastmod>2026-11-30</lastmod></url>\n" for p in ["/", "/play/", "/updates/"]) + "</urlset>\n")
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://floppaaim.pages.dev{p}</loc><lastmod>2026-11-30</lastmod></url>\n" for p in ["/", "/download/", "/play/", "/updates/"]) + "</urlset>\n")
