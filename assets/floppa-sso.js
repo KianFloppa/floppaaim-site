@@ -68,7 +68,7 @@
   window.addEventListener("storage", function (e) { if (e.key === KEY) for (var i = 0; i < listeners.length; i++) { try { listeners[i](read()); } catch (x) { /* ignore */ } } });
 
   window.FloppaSession = {
-    version: "1.2",
+    version: "1.3",
     get: read,
     set: function (d, kind) {
       if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return false; } }   // games pass JSON text

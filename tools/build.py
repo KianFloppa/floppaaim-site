@@ -9,7 +9,7 @@ MODES = [("Gridshot", "Three targets on a grid. Clear them as fast as you can.")
  ("Air Tracking", "Track a ball that jumps through the air."), ("Custom", "Your own mode: count, size, speed, life time.")]
 D = "Floppa Aim: a free aim trainer in your browser. 12 modes like Gridshot, Flick and Tracking, your scores saved on your Floppa account."
 cards = "".join(f'<div class="card"><h3>{n}</h3><p>{t}</p></div>' for n, t in MODES)
-idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=2"></script>', 1) + f'''
+idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=3"></script>', 1) + f'''
 <header class="hero">
 <figure class="herobg"><img src="/assets/shots/hero.jpg" alt="Three Gridshot targets on the training wall"></figure>
 <div class="wrap">
@@ -45,7 +45,7 @@ idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<
 ''' + FOOT
 open("index.html", "w").write(idx)
 pl = open("tools/play_template.html").read()
-open("play/index.html", "w").write(head("Play Floppa Aim in your browser", "Play Floppa Aim, the free aim trainer, in your browser. Same Floppa account as every Floppa game.", "/play/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=2"></script>', 1) + pl + FOOT)
+open("play/index.html", "w").write(head("Play Floppa Aim in your browser", "Play Floppa Aim, the free aim trainer, in your browser. Same Floppa account as every Floppa game.", "/play/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=3"></script>', 1) + pl + FOOT)
 up = head("Floppa Aim updates", "What's new in Floppa Aim, the free browser aim trainer: every version with its new modes, settings and fixes.", "/updates/") + '''
 <section class="top"><div class="wrap"><p class="kicker">Updates</p><h1>What's new</h1></div></section>
 <main><section><div class="wrap">
