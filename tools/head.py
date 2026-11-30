@@ -18,6 +18,7 @@ def head(title, desc, path, img="/assets/shots/hero.jpg"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://floppaaim.pages.dev{img}">
 <meta name="theme-color" content="#06080c">
+<meta name="msvalidate.01" content="9A0A752A0233CA00ADC194C65C154B3F">
 <link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>

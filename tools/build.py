@@ -46,7 +46,7 @@ idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<
 open("index.html", "w").write(idx)
 pl = open("tools/play_template.html").read()
 open("play/index.html", "w").write(head("Play Floppa Aim in your browser", "Play Floppa Aim, the free aim trainer, in your browser. Same Floppa account as every Floppa game.", "/play/").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="/assets/floppa-sso.js?v=1"></script>', 1) + pl + FOOT)
-up = head("Floppa Aim updates", "What's new in Floppa Aim.", "/updates/") + '''
+up = head("Floppa Aim updates", "What's new in Floppa Aim, the free browser aim trainer: every version with its new modes, settings and fixes.", "/updates/") + '''
 <section class="top"><div class="wrap"><p class="kicker">Updates</p><h1>What's new</h1></div></section>
 <main><section><div class="wrap">
 <div class="card" style="margin-bottom:18px"><p class="kicker">Version 0.1.1 · 30 Nov 2026</p><h3>Sensitivity converter, cleaner settings</h3><ul style="color:var(--muted)"><li>Type your sensitivity from CS2, VALORANT or THE FINALS and get the same turn speed (Settings, Controls)</li><li>Settings only show what an aim trainer needs; the account part is optional</li><li>Optional Floppa account login on the home page</li></ul></div>
