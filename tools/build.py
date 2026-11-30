@@ -49,6 +49,7 @@ open("play/index.html", "w").write(head("Play Floppa Aim in your browser", "Play
 up = head("Floppa Aim updates", "What's new in Floppa Aim, the free browser aim trainer: every version with its new modes, settings and fixes.", "/updates/") + '''
 <section class="top"><div class="wrap"><p class="kicker">Updates</p><h1>What's new</h1></div></section>
 <main><section><div class="wrap">
+<div class="card" style="margin-bottom:18px"><p class="kicker">Version 0.2.1 · 30 Nov 2026</p><h3>A new look</h3><ul style="color:var(--muted)"><li>The modes are grouped into Clicking, Tracking and Your own; every card says what it trains and shows your best for the chosen round length</li><li>The PLAY button names the mode you picked</li><li>In a round, a clean bar at the top: score, time and accuracy, with a line that shows the time left</li><li>A wider results panel: your score and progress on the left, the numbers on the right, your last rounds below</li></ul></div>
 <div class="card" style="margin-bottom:18px"><p class="kicker">Version 0.2.0 · 30 Nov 2026</p><h3>Scores per round length, countdown option, hit marker</h3><ul style="color:var(--muted)"><li>Best scores and the last-rounds graph are kept separately for 30, 60 and 120 second rounds</li><li>Countdown in Aim Options: off (your first shot starts the round), 1 second or 3 seconds</li><li>Hit marker on the crosshair when a shot lands (can be turned off)</li><li>Results show how close you were to your best and how you did against your recent average; the graph marks your best</li><li>Music removed: the game is quiet apart from the hit sound</li></ul></div>
 <div class="card" style="margin-bottom:18px"><p class="kicker">Version 0.1.1 · 30 Nov 2026</p><h3>Sensitivity converter, cleaner settings</h3><ul style="color:var(--muted)"><li>Type your sensitivity from CS2, VALORANT or THE FINALS and get the same turn speed (Settings, Controls)</li><li>Settings only show what an aim trainer needs; the account part is optional</li><li>Optional Floppa account login on the home page</li></ul></div>
 <div class="card"><p class="kicker">Version 0.1.0 · 30 Nov 2026</p><h3>Floppa Aim is here</h3><ul style="color:var(--muted)">
@@ -63,7 +64,7 @@ open("updates/index.html", "w").write(up)
 # tools/launcher.json; update LAUNCHER after every launcher release.
 LAUNCHER = {"v": "3.6.4", "win": "https://raw.githubusercontent.com/KianFloppa/floppamining-launcher/main/builds/FloppaLauncher-3.6.4.zip",
             "win_size": 3129643, "lin": "https://raw.githubusercontent.com/KianFloppa/floppamining-launcher/main/builds/FloppaLauncher-3.6.4-linux.zip",
-            "lin_size": 4252361, "game_size": 38826446}
+            "lin_size": 4252361, "game_size": 38830360}
 DLCSS = """<style>.dlhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(18px,4vh,48px);padding-bottom:clamp(14px,3vh,30px)}
 .dlhero h1{font-size:clamp(34px,4.4vw,64px);line-height:1.02;margin:6px 0 12px}
 .dlhero .lead{font-size:clamp(16px,1.25vw,19px);color:var(--muted);margin:0 0 20px;max-width:560px;text-shadow:none}
