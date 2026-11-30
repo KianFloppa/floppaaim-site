@@ -1,21 +1,21 @@
 {
- "version": "0.1.0",
- "base": "/play/g/0.1.0-b5da45f9d1/",
+ "version": "0.1.1",
+ "base": "/play/g/0.1.1-90e23a7505/",
  "godot": {
   "args": [],
   "canvasResizePolicy": 2,
   "emscriptenPoolSize": 8,
   "ensureCrossOriginIsolationHeaders": true,
-  "executable": "/play/g/0.1.0-b5da45f9d1/index",
+  "executable": "/play/g/0.1.1-90e23a7505/index",
   "experimentalVK": true,
   "fileSizes": {
-   "/play/g/0.1.0-b5da45f9d1/index.wasm": 31985335,
-   "/play/g/0.1.0-b5da45f9d1/index.pck": 1322568
+   "/play/g/0.1.1-90e23a7505/index.wasm": 31985335,
+   "/play/g/0.1.1-90e23a7505/index.pck": 1313936
   },
   "focusCanvas": true,
   "gdextensionLibs": [],
   "godotPoolSize": 4,
-  "mainPack": "/play/g/0.1.0-b5da45f9d1/index.pck"
+  "mainPack": "/play/g/0.1.1-90e23a7505/index.pck"
  },
  "chunks": {
   "index.wasm": {
@@ -25,8 +25,8 @@
   },
   "index.pck": {
    "parts": 1,
-   "size": 1322568,
-   "gz": 1180814
+   "size": 1313936,
+   "gz": 1172800
   }
  }
 }
