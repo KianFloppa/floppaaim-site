@@ -1,4 +1,4 @@
-// Floppa Account 1.3: login sync between all official Floppa websites (source: the floppa-account repo,
+// Floppa Account 1.4: login sync between all official Floppa websites (source: the floppa-account repo,
 // web/floppa-sso.js; never edit a site's copy). Rules: RULES.md. Load it first in the <head> of every page:
 //
 //   <script src="/assets/floppa-sso.js"></script>        (the same line on every site; it knows the site by its address)
@@ -23,7 +23,7 @@
   "use strict";
   var HUB = "https://floppamining.com";
   var SITES = { mystery: "https://floppamystery.pages.dev", felony: "https://felony.floppaland.com", chat: "https://chat.floppaland.com",
-    bedwars: "https://floppabedwars.pages.dev", aim: "https://floppaaim.pages.dev" };   // a new site: here + RULES.md
+    bedwars: "https://floppabedwars.pages.dev", aim: "https://floppaaim.pages.dev", rivals: "https://flopparivals.pages.dev" };   // a new site: here + RULES.md
   var KEY = "fm_login", SYNC = "fm_sync", DAY = 24 * 3600 * 1000;
   var isHub = location.origin === HUB, isSso = isHub && location.pathname === "/sso/", site = "";
   for (var s0 in SITES) if (SITES[s0] === location.origin) site = s0;
@@ -68,7 +68,7 @@
   window.addEventListener("storage", function (e) { if (e.key === KEY) for (var i = 0; i < listeners.length; i++) { try { listeners[i](read()); } catch (x) { /* ignore */ } } });
 
   window.FloppaSession = {
-    version: "1.3",
+    version: "1.4",
     get: read,
     set: function (d, kind) {
       if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return false; } }   // games pass JSON text
