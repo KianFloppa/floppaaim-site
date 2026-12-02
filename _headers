@@ -13,6 +13,11 @@
 /play/g/*
   Cache-Control: public, max-age=31536000, immutable
 
+/play/b/*
+  Content-Type: application/octet-stream
+  Content-Encoding: br
+  Cache-Control: public, max-age=31536000, immutable
+
 /play/g/latest.json
   ! Cache-Control
   Cache-Control: no-cache

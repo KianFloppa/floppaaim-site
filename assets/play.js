@@ -1,7 +1,8 @@
 // floppaaim.pages.dev/play/: the browser version of Floppa Aim (same game, same Floppa account, same servers
 // as the launcher version). Copied from floppamining.com's play.js. Nothing loads until the visitor presses PLAY. The game files sit in /play/g/<version>/ as gzip
 // parts (Cloudflare Pages allows 25 MiB per file); the fetch hook below joins and unzips them in the browser
-// (DecompressionStream) when Godot asks for index.wasm / index.pck. Everything shown goes in with textContent.
+// (DecompressionStream) when Godot asks for index.wasm / index.pck. Since 0.2.3 the parts are Brotli in /play/b/<version>/
+// (_headers: Content-Encoding br, the browser unpacks them itself); older gzip builds still load. Everything shown goes in with textContent.
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -48,13 +49,13 @@
   });
 
   function joined(name) {
-    var c = conf.chunks[name], base = conf.base;
+    var c = conf.chunks[name], br = c.enc === "br", base = br ? conf.packed_base : conf.base;
     var body = new ReadableStream({
       start: function (ctrl) {
         var i = 0;
         function next() {
           if (i >= c.parts) { ctrl.close(); return; }
-          origFetch(base + name + ".gz." + i++, { cache: "default" }).then(function (r) {
+          origFetch(base + name + (br ? ".br." : ".gz.") + i++, { cache: "default" }).then(function (r) {
             if (!r.ok) throw new Error("download failed (" + r.status + ")");
             var rd = r.body.getReader();
             function pump() {
@@ -70,7 +71,7 @@
         next();
       },
     });
-    return Promise.resolve(new Response(body.pipeThrough(new DecompressionStream("gzip")), {
+    return Promise.resolve(new Response(br ? body : body.pipeThrough(new DecompressionStream("gzip")), {
       status: 200,
       headers: { "Content-Type": name.slice(-5) === ".wasm" ? "application/wasm" : "application/octet-stream", "Content-Length": String(c.size) },
     }));
@@ -120,6 +121,7 @@
       })
       .then(function (c) {
         if (!/^\/play\/g\/[0-9A-Za-z._-]+\/$/.test(String(c.base))) throw new Error("bad build info");
+        if (c.packed_base !== undefined && !/^\/play\/b\/[0-9A-Za-z._-]+\/$/.test(String(c.packed_base))) throw new Error("bad build info");
         conf = c;
         hook();
         return loadScript(c.base + "index.js");
