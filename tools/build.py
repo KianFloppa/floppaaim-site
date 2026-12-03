@@ -40,7 +40,7 @@ idx = head("Floppa Aim – free aim trainer in your browser", D, "/").replace('<
 <figure><img src="/assets/shots/result.jpg" alt="The results of a round with a graph" loading="lazy"><figcaption>Your results after every round</figcaption></figure>
 </div></div></section>
 </main>
-<script src="/assets/floppa-login.js?v=1" defer></script>
+<script src="/assets/floppa-login.js?v=2" defer></script>
 <script src="/assets/home-login.js?v=1" defer></script>
 ''' + FOOT
 open("index.html", "w").write(idx)

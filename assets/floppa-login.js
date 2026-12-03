@@ -1,4 +1,4 @@
-// Floppa Account 1.0: the page's own account form for the browser version of every Floppa game (source: the
+// Floppa Account page form 1.5: the page's own account form for the browser version of every Floppa game (source: the
 // floppa-account repo, web/floppa-login.js; never edit a site's copy). The game's account window
 // (godot/floppa_account/account_window.gd) opens it for its log in / sign up / reset pages, because only real page
 // fields work with the browser's password manager (fill in, save, suggest a strong password). It looks like the
@@ -39,6 +39,8 @@
     "#fl-box *{box-sizing:border-box}",
     "#fl-box form{display:flex;flex-direction:column;gap:12px;margin:0}",
     "#fl-box form[hidden]{display:none}",
+    "#fl-code{display:flex;flex-direction:column;gap:12px}",
+    "#fl-code[hidden]{display:none}",            // 1.5: an inline display:flex used to beat [hidden]: always shown
     ".fl-k{font-size:18px;color:rgba(255,255,255,.55);margin:0;letter-spacing:.02em}",
     ".fl-t{font-size:34px;line-height:1.15;color:#ffd65c;margin:0;font-weight:400}",
     ".fl-p{margin:0;font-size:17px;color:rgba(255,255,255,.7)}",
@@ -248,8 +250,8 @@
 
     // the recovery code, for games that can't show it themselves (legacy code: true)
     codeBox = el("div");
+    codeBox.id = "fl-code";
     codeBox.hidden = true;
-    codeBox.setAttribute("style", "display:flex;flex-direction:column;gap:12px");
     codeBox.appendChild(el("p", "fl-k", "YOUR RECOVERY CODE"));
     codeText = el("p", "fl-t");
     codeText.setAttribute("style", "font-size:40px;text-align:center;letter-spacing:.04em");
@@ -341,7 +343,7 @@
   }
 
   var api = {
-    version: "1.0",
+    version: "1.5",
     result: "",
     ask: function (p, game, why, o) {
       if (!ov) build();
