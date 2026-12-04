@@ -1,9 +1,11 @@
 # Security rulebook (all KianFloppa websites)
 
-**Read this before changing anything in this repo.** It applies to all four sites:
-floppaland.com (`floppaland-site`), kianfloppa.pages.dev (`kianfloppa-site`), felony.floppaland.com
-(`floppaheist-site`) and floppamining.com (`floppatreasure-site`), plus the shared
-`kianfloppa-live` worker (in `kianfloppa-site/worker/`).
+**Read this before changing anything in this repo.** It applies to every KianFloppa website: floppaland.com
+(`floppaland-site`), kianfloppa.pages.dev (`kianfloppa-site`), felony.floppaland.com (`floppaheist-site`),
+floppamining.com (`floppatreasure-site`), the game sites kart., party., odyssey. and floppatopia.floppaland.com,
+floppamystery, floppaaim, floppabedwars, flopparivals and floppagames .pages.dev (since 2026-12-04 all with the
+same strict script policy; the full list of repos and projects is in kianfloppa-site docs/REBUILD.md), plus the
+shared `kianfloppa-live` worker (in `kianfloppa-site/worker/`). The "This site" section at the end is about this repo.
 The public summary is https://floppaland.com/security/: keep it true. If a change here makes a claim on
 that page wrong, update the page in the same change (it lives in `floppaland-site/security/index.html`).
 
