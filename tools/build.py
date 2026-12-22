@@ -73,7 +73,7 @@ DLCSS = """<style>.dlhero{display:grid;grid-template-columns:minmax(0,1fr) minma
 .dlhero .lead{font-size:clamp(16px,1.25vw,19px);color:var(--muted);margin:0 0 20px;max-width:560px;text-shadow:none}
 .dlbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .dlbtns .btn{border-radius:999px;padding:11px 18px}.dlbtns .btn.main{font-size:20px;padding:15px 28px;box-shadow:0 8px 30px rgba(255,214,92,.25)}
-.btn img.pi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:4px}
+.btn img.pi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:4px}.btn.main img.pi{filter:brightness(0)}
 .facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:22px 0 14px;max-width:600px}
 .facts li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#0a0a0a}
 .facts b{display:block;font-size:clamp(20px,1.9vw,26px);color:var(--gold);line-height:1.1;font-family:inherit}
@@ -98,7 +98,7 @@ dlp = head("Download Floppa Aim for Windows and Linux", "Download Floppa Aim, th
 <h1>Get Floppa Aim</h1>
 <p class="lead">One tiny launcher installs Floppa Aim, keeps it updated and shows what's new. It runs smoother than the browser version, and it has every free Floppa game with one Floppa account.</p>
 <div class="dlbtns">
-<a class="btn main" href="{Lc['win']}" download>Download for Windows</a>
+<a class="btn main" href="{Lc['win']}" download><img class="pi" src="/assets/icon-windows.svg" width="20" height="20" alt=""> Download for Windows</a>
 <a class="btn" href="{Lc['lin']}" download><img class="pi" src="/assets/icon-linux.svg" width="20" height="20" alt=""> Linux</a>
 <a class="btn" href="/play/">Play in browser</a>
 </div>
